@@ -112,6 +112,11 @@
   .tile { background: rgba(255,255,255,.03); border-radius: .5rem; padding: .45rem .3rem; text-align: center; }
   .tile b { display: block; font-family: var(--display); font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
   .tile span { font-size: .58rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .smeta { font-size: .72rem; color: var(--muted); letter-spacing: .04em; margin: -.1rem 0 .55rem; }
+  .sextra { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .7rem; color: var(--muted); margin: -.5rem 0 .55rem; padding: 0 .2rem; }
+  .sextra i { font-style: normal; text-transform: uppercase; letter-spacing: .05em; font-size: .6rem; }
+  .sextra b { color: var(--text, #e8ecff); font-weight: 600; }
+  .sawards { font-size: .74rem; color: var(--gold); margin: 0 0 .8rem; padding: 0 .2rem; }
   .nostats { background: var(--panel2); border: 1px dashed var(--line); border-radius: .8rem; padding: .9rem; text-align: center; color: var(--muted); font-size: .8rem; margin-bottom: 1.1rem; }
 
   /* bid box */
@@ -280,43 +285,45 @@ var CAPT = {
 };
 var ROLE = { B: 'Batter', A: 'All-rounder', W: 'Bowler', K: 'Wicket-keeper' };
 var SKEYS = ['mat','inn','runs','hs','avg','sr','fifties','hundreds','ducks','bowlInn','overs','wkts','econ','bowlAvg','bowlSr','best'];
-// CricHeroes career stats (mat, inn, runs, hs, avg, sr, 50s, 100s, ducks, bowlInn, overs, wkts, econ, bowlAvg, bowlSr, best)
-var STATS_RAW = {
-  'Aadhar': [104,97,2234,'102',28.64,140.86,12,1,2,95,284.2,123,7.12,16.46,13.87,'5/22'],
-  'Mohit Rana': [72,73,1305,'74',20.39,136.36,5,0,8,8,13.2,6,11.25,25.00,13.33,'2/12'],
-  'Suraj Nayak': [77,72,1192,'116*',18.92,154.40,1,1,11,76,250.3,104,7.61,18.34,14.45,'5/17'],
-  'Romy': [80,79,1146,'68',17.36,108.22,4,0,8,50,112.5,40,8.46,23.88,16.92,'4/19'],
-  'Paresh Prakhar': [148,120,1127,'67*',13.26,108.05,1,0,20,125,339.4,128,7.53,19.98,15.92,'5/7'],
-  'Rishav Jain': [81,75,956,'66*',16.20,124.97,3,0,10,16,31.3,9,9.75,34.11,21.00,'4/40'],
-  'Shanky': [126,97,950,'79',14.39,97.74,2,0,14,100,285.0,120,8.60,20.43,14.25,'6/20'],
-  'Ashutosh Gupta': [67,53,895,'103',17.90,127.31,3,1,9,19,34.0,11,10.29,31.82,18.55,'2/3'],
-  'Chetan Anand': [70,59,768,'112*',15.06,123.67,2,1,9,1,1.0,0,16.00,0,0,'0/16'],
-  'Soumalya Das': [136,94,692,'43*',9.23,78.19,0,0,13,96,228.2,81,8.68,24.47,16.91,'4/20'],
-  'Aditya Hegde': [60,55,678,'50',13.56,142.74,1,0,4,54,135.3,51,7.91,21.02,15.94,'5/18'],
-  'Ashish Gaur': [56,52,640,'65*',14.55,120.53,2,0,7,7,6.2,4,17.53,27.75,9.50,'2/15'],
-  'Vishal Sinha': [98,74,603,'56',12.06,84.69,1,0,9,14,16.1,6,9.96,26.83,16.17,'2/15'],
-  'Tarunendra Pratap Singh': [84,58,552,'39',12.00,96.50,0,0,7,60,170.2,68,7.95,19.91,15.03,'4/22'],
-  'Prashant Gupta': [49,41,457,'45',15.76,101.56,0,0,4,2,2.0,2,8.50,8.50,6.00,'2/2'],
-  'Nikhil Chandra': [55,50,436,'47*',9.28,96.25,0,0,6,19,33.0,13,10.06,25.54,15.23,'3/17'],
-  'Akashkumar Patel': [61,45,426,'52',12.91,107.04,3,0,7,53,139.5,62,8.17,18.44,13.53,'5/14'],
-  'Mohit Srivastava': [56,41,425,'51*',14.17,107.32,1,0,7,29,51.0,20,11.27,28.75,15.30,'3/22'],
-  'Abhinav Tiwari': [69,48,398,'39*',15.92,101.27,0,0,5,53,130.3,64,7.59,15.48,12.23,'5/11'],
-  'Bipul Jha': [57,43,368,'74',11.50,87.62,1,0,6,54,166.4,63,7.43,19.65,15.87,'5/23'],
-  'Shravan Hegde': [58,40,352,'35',11.35,81.29,0,0,4,56,168.5,57,8.07,23.89,17.77,'3/12'],
-  'Akash Dwivedi': [34,28,343,'50',12.70,100.59,1,0,4,12,26.0,8,6.27,20.38,19.50,'2/12'],
-  'Satrajit': [63,39,312,'34',10.40,103.65,0,0,7,62,194.4,78,8.56,21.37,14.97,'5/30'],
-  'Snehashish': [32,27,257,'37',10.71,101.98,0,0,2,27,53.0,18,10.72,31.56,17.67,'2/16'],
-  'Abhishek Bajaj': [19,17,252,'37',18.00,116.13,0,0,1,1,1.0,0,11.00,0,0,'0/11'],
-  'Ritik Arora': [29,25,233,'63',11.65,122.63,1,0,2,22,40.0,14,10.12,28.93,17.14,'3/24'],
-  'Praveen Kumar Shetty': [29,19,178,'37',17.80,95.70,0,0,2,24,65.4,20,7.80,25.60,19.70,'3/30'],
-  'Brijesh Bhatt': [41,21,101,'19',9.18,93.52,0,0,3,36,111.2,49,8.70,19.78,13.63,'5/30'],
-  'Rahul Arora': [29,16,97,'30',8.08,97.98,0,0,4,5,8.0,9,8.50,7.56,5.33,'3/3'],
-  'Anuraag': [27,15,85,'28',8.50,73.91,0,0,2,19,41.3,19,8.22,17.95,13.11,'4/13']
+/* CricHeroes career stats, all formats, pulled 20 Dec 2026 (auction_sheets.pdf). Keyed by the name shown in the auction.
+   mat/inn/no = matches/innings/not outs; t30/fifties/hundreds; fours/sixes; bowlInn/overs/wkts/bruns/best/econ/bowlSr/bowlAvg; w3/w5/mdn/dots/wides/nb; ct/cb/ro/st; won/lost; hand/style/tag/awards */
+var STATS = {
+  "Mithun Vakharia": {"mat":13,"inn":7,"no":3,"runs":20,"hs":"10*","avg":5.0,"sr":80.0,"t30":0,"fifties":0,"hundreds":0,"fours":0,"sixes":1,"ducks":2,"bowlInn":10,"overs":19.1,"wkts":12,"bruns":159,"best":"4/11","econ":8.3,"bowlSr":9.58,"bowlAvg":13.25,"w3":1,"w5":0,"mdn":0,"dots":58,"wides":9,"nb":3,"ct":0,"cb":0,"ro":2,"st":1,"won":3,"lost":9,"hand":"RHB","style":"Left-arm fast","tag":"Aspirant","awards":"1× Best Bowler","cid":"23218582"},
+  "Sunil Tiwary": {"mat":30,"inn":24,"no":7,"runs":245,"hs":"57*","avg":14.41,"sr":118.93,"t30":2,"fifties":1,"hundreds":0,"fours":16,"sixes":14,"ducks":5,"bowlInn":1,"overs":1.0,"wkts":0,"bruns":14,"best":"0/14","econ":14.0,"bowlSr":0.0,"bowlAvg":0.0,"w3":0,"w5":0,"mdn":0,"dots":1,"wides":5,"nb":0,"ct":3,"cb":0,"ro":1,"st":0,"won":16,"lost":13,"hand":"RHB","style":"Right-arm medium","tag":"Destroyer","awards":"","cid":"41975915"},
+  "Paresh": {"mat":164,"inn":132,"no":40,"runs":1249,"hs":"67*","avg":13.58,"sr":110.04,"t30":5,"fifties":1,"hundreds":0,"fours":104,"sixes":49,"ducks":22,"bowlInn":139,"overs":382.4,"wkts":152,"bruns":2827,"best":"5/7","econ":7.39,"bowlSr":15.11,"bowlAvg":18.6,"w3":10,"w5":2,"mdn":6,"dots":1120,"wides":166,"nb":35,"ct":44,"cb":1,"ro":9,"st":0,"won":78,"lost":79,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Wildcard","awards":"7× Best Bowler · 3× Player Of The Match · 1× Best Batter","cid":"3973629"},
+  "Thakur Tarun": {"mat":97,"inn":70,"no":14,"runs":773,"hs":"51*","avg":13.8,"sr":104.18,"t30":6,"fifties":1,"hundreds":0,"fours":64,"sixes":21,"ducks":8,"bowlInn":72,"overs":213.2,"wkts":77,"bruns":1687,"best":"4/22","econ":7.91,"bowlSr":16.62,"bowlAvg":21.91,"w3":6,"w5":0,"mdn":4,"dots":556,"wides":145,"nb":20,"ct":16,"cb":0,"ro":5,"st":0,"won":58,"lost":36,"hand":"RHB","style":"Right-arm fast","tag":"Accumulator / Wildcard","awards":"8× Best Bowler · 2× Best Batter · 1× Player Of The Match","cid":"7724207"},
+  "Abhinav Tiwari": {"mat":85,"inn":56,"no":25,"runs":460,"hs":"39*","avg":14.84,"sr":99.78,"t30":4,"fifties":0,"hundreds":0,"fours":36,"sixes":28,"ducks":7,"bowlInn":68,"overs":179.5,"wkts":86,"bruns":1365,"best":"5/11","econ":7.59,"bowlSr":12.55,"bowlAvg":15.87,"w3":13,"w5":1,"mdn":3,"dots":507,"wides":82,"nb":17,"ct":13,"cb":0,"ro":6,"st":0,"won":45,"lost":34,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Wildcard","awards":"7× Best Bowler · 3× Player Of The Match · 1× Best Batter","cid":"37977606"},
+  "Pranav Mishra": {"mat":1,"inn":1,"no":0,"runs":14,"hs":"14","avg":14.0,"sr":82.35,"t30":0,"fifties":0,"hundreds":0,"fours":2,"sixes":0,"ducks":0,"bowlInn":1,"overs":1.0,"wkts":0,"bruns":20,"best":"0/20","econ":20.0,"bowlSr":0.0,"bowlAvg":0.0,"w3":0,"w5":0,"mdn":0,"dots":0,"wides":0,"nb":0,"ct":0,"cb":0,"ro":0,"st":0,"won":1,"lost":0,"hand":"RHB","style":"Right-arm medium","tag":"","awards":"","cid":"55822805"},
+  "Ashish Gaur": {"mat":71,"inn":67,"no":9,"runs":1023,"hs":"71","avg":17.64,"sr":129.49,"t30":5,"fifties":6,"hundreds":0,"fours":125,"sixes":29,"ducks":8,"bowlInn":7,"overs":6.2,"wkts":4,"bruns":111,"best":"2/15","econ":17.53,"bowlSr":9.5,"bowlAvg":27.75,"w3":0,"w5":0,"mdn":0,"dots":11,"wides":3,"nb":7,"ct":12,"cb":0,"ro":3,"st":0,"won":42,"lost":29,"hand":"LHB","style":"Right-arm medium","tag":"Hard Hitter","awards":"2× Player Of The Match · 4× Best Batter","cid":"2630424"},
+  "Rahul Arora": {"mat":34,"inn":20,"no":5,"runs":136,"hs":"30","avg":9.07,"sr":101.49,"t30":1,"fifties":0,"hundreds":0,"fours":13,"sixes":4,"ducks":4,"bowlInn":5,"overs":8.0,"wkts":9,"bruns":68,"best":"3/3","econ":8.5,"bowlSr":5.33,"bowlAvg":7.56,"w3":2,"w5":0,"mdn":0,"dots":25,"wides":4,"nb":1,"ct":13,"cb":1,"ro":3,"st":1,"won":22,"lost":11,"hand":"RHB","style":"Right-arm fast","tag":"Accumulator","awards":"2× Best Bowler","cid":"37978342"},
+  "Vipul": {"mat":30,"inn":29,"no":4,"runs":432,"hs":"58*","avg":17.28,"sr":114.59,"t30":4,"fifties":1,"hundreds":0,"fours":29,"sixes":22,"ducks":2,"bowlInn":24,"overs":40.0,"wkts":15,"bruns":392,"best":"3/24","econ":9.8,"bowlSr":16.0,"bowlAvg":26.13,"w3":1,"w5":0,"mdn":1,"dots":94,"wides":13,"nb":7,"ct":6,"cb":0,"ro":0,"st":0,"won":15,"lost":12,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Aspirant","awards":"2× Player Of The Match · 2× Best Batter","cid":"38472506"},
+  "Rishav": {"mat":104,"inn":95,"no":19,"runs":1088,"hs":"66*","avg":14.32,"sr":117.49,"t30":6,"fifties":3,"hundreds":0,"fours":102,"sixes":60,"ducks":14,"bowlInn":21,"overs":38.3,"wkts":12,"bruns":380,"best":"4/40","econ":9.87,"bowlSr":19.25,"bowlAvg":31.67,"w3":1,"w5":0,"mdn":0,"dots":97,"wides":23,"nb":4,"ct":45,"cb":61,"ro":9,"st":4,"won":50,"lost":46,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Aspirant","awards":"1× Player Of The Match · 2× Best Batter","cid":"37976625"},
+  "Chetan Anand": {"mat":84,"inn":73,"no":11,"runs":902,"hs":"112*","avg":14.55,"sr":123.22,"t30":2,"fifties":2,"hundreds":1,"fours":88,"sixes":41,"ducks":10,"bowlInn":1,"overs":1.0,"wkts":0,"bruns":16,"best":"0/16","econ":16.0,"bowlSr":0.0,"bowlAvg":0.0,"w3":0,"w5":0,"mdn":0,"dots":1,"wides":7,"nb":0,"ct":38,"cb":19,"ro":7,"st":1,"won":35,"lost":44,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator","awards":"2× Best Batter · 1× Player Of The Match","cid":"30970386"},
+  "Ajay Prajapati": {"mat":11,"inn":8,"no":1,"runs":36,"hs":"12*","avg":5.14,"sr":109.09,"t30":0,"fifties":0,"hundreds":0,"fours":3,"sixes":1,"ducks":3,"bowlInn":1,"overs":1.0,"wkts":0,"bruns":9,"best":"0/9","econ":9.0,"bowlSr":0.0,"bowlAvg":0.0,"w3":0,"w5":0,"mdn":0,"dots":0,"wides":0,"nb":0,"ct":4,"cb":0,"ro":1,"st":0,"won":3,"lost":8,"hand":"RHB","style":"Right-arm medium","tag":"","awards":"","cid":"24827738"},
+  "Snehasish": {"mat":37,"inn":32,"no":3,"runs":352,"hs":"50","avg":12.14,"sr":105.39,"t30":2,"fifties":1,"hundreds":0,"fours":37,"sixes":10,"ducks":2,"bowlInn":30,"overs":62.0,"wkts":22,"bruns":640,"best":"2/16","econ":10.32,"bowlSr":16.91,"bowlAvg":29.09,"w3":0,"w5":0,"mdn":0,"dots":141,"wides":45,"nb":8,"ct":5,"cb":0,"ro":0,"st":0,"won":11,"lost":26,"hand":"RHB","style":"Right-arm fast","tag":"Accumulator / Aspirant","awards":"2× Best Batter","cid":"1047530"},
+  "Akashkumar Patel": {"mat":77,"inn":56,"no":14,"runs":572,"hs":"52","avg":13.62,"sr":114.17,"t30":2,"fifties":3,"hundreds":0,"fours":52,"sixes":24,"ducks":7,"bowlInn":66,"overs":181.0,"wkts":77,"bruns":1417,"best":"5/14","econ":7.83,"bowlSr":14.1,"bowlAvg":18.4,"w3":4,"w5":1,"mdn":2,"dots":543,"wides":114,"nb":13,"ct":27,"cb":0,"ro":6,"st":0,"won":44,"lost":29,"hand":"RHB","style":"Right-arm fast","tag":"Hard Hitter / Wildcard","awards":"6× Best Bowler · 2× Best Batter · 1× Player Of The Match","cid":"36687448"},
+  "Akash Dwivedi": {"mat":36,"inn":30,"no":1,"runs":343,"hs":"50","avg":11.83,"sr":100.0,"t30":2,"fifties":1,"hundreds":0,"fours":25,"sixes":21,"ducks":6,"bowlInn":12,"overs":26.0,"wkts":8,"bruns":163,"best":"2/12","econ":6.27,"bowlSr":19.5,"bowlAvg":20.38,"w3":0,"w5":0,"mdn":0,"dots":87,"wides":17,"nb":0,"ct":9,"cb":0,"ro":1,"st":0,"won":19,"lost":17,"hand":"RHB","style":"Right-arm fast","tag":"Hard Hitter","awards":"1× Player Of The Match · 1× Best Batter · 1× Best Bowler","cid":"42075909"},
+  "Soumalya": {"mat":143,"inn":99,"no":20,"runs":706,"hs":"43*","avg":8.94,"sr":77.84,"t30":4,"fifties":0,"hundreds":0,"fours":53,"sixes":16,"ducks":14,"bowlInn":103,"overs":244.2,"wkts":87,"bruns":2115,"best":"4/20","econ":8.66,"bowlSr":16.85,"bowlAvg":24.31,"w3":5,"w5":0,"mdn":0,"dots":628,"wides":127,"nb":28,"ct":24,"cb":0,"ro":3,"st":0,"won":45,"lost":90,"hand":"RHB","style":"Right-arm medium","tag":"Steady Batter / Wildcard","awards":"2× Best Bowler","cid":"29907903"},
+  "Prashant Gupta": {"mat":70,"inn":57,"no":13,"runs":585,"hs":"45","avg":13.3,"sr":103.72,"t30":3,"fifties":0,"hundreds":0,"fours":58,"sixes":20,"ducks":6,"bowlInn":2,"overs":2.0,"wkts":2,"bruns":17,"best":"2/2","econ":8.5,"bowlSr":6.0,"bowlAvg":8.5,"w3":0,"w5":0,"mdn":0,"dots":6,"wides":1,"nb":1,"ct":35,"cb":90,"ro":3,"st":2,"won":31,"lost":35,"hand":"RHB","style":"Right-arm medium","tag":"Classicist","awards":"","cid":"42613211"},
+  "Abhishek Bajaj": {"mat":26,"inn":23,"no":4,"runs":328,"hs":"65*","avg":17.26,"sr":119.27,"t30":4,"fifties":1,"hundreds":0,"fours":38,"sixes":4,"ducks":2,"bowlInn":1,"overs":1.0,"wkts":0,"bruns":11,"best":"0/11","econ":11.0,"bowlSr":0.0,"bowlAvg":0.0,"w3":0,"w5":0,"mdn":0,"dots":1,"wides":1,"nb":2,"ct":7,"cb":3,"ro":3,"st":0,"won":16,"lost":8,"hand":"RHB","style":"Right-arm fast","tag":"Accumulator","awards":"1× Best Batter","cid":"38187032"},
+  "Nikhil Chandra": {"mat":64,"inn":58,"no":3,"runs":557,"hs":"60","avg":10.13,"sr":101.09,"t30":3,"fifties":1,"hundreds":0,"fours":47,"sixes":4,"ducks":7,"bowlInn":22,"overs":40.0,"wkts":14,"bruns":396,"best":"3/17","econ":9.9,"bowlSr":17.14,"bowlAvg":28.29,"w3":1,"w5":0,"mdn":0,"dots":93,"wides":14,"nb":1,"ct":20,"cb":2,"ro":0,"st":0,"won":33,"lost":27,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Aspirant","awards":"1× Player Of The Match · 2× Best Batter","cid":"19654075"},
+  "Pankaj Bansal": {"mat":31,"inn":28,"no":10,"runs":197,"hs":"42","avg":10.94,"sr":79.76,"t30":1,"fifties":0,"hundreds":0,"fours":23,"sixes":1,"ducks":4,"bowlInn":24,"overs":58.2,"wkts":18,"bruns":457,"best":"3/34","econ":7.83,"bowlSr":19.44,"bowlAvg":25.39,"w3":1,"w5":0,"mdn":0,"dots":143,"wides":19,"nb":5,"ct":6,"cb":0,"ro":2,"st":0,"won":13,"lost":17,"hand":"RHB","style":"Right-arm medium","tag":"Classicist / Aspirant","awards":"","cid":"50231473"},
+  "Sambit Mahapatra": {"mat":107,"inn":76,"no":31,"runs":584,"hs":"65*","avg":12.98,"sr":76.14,"t30":0,"fifties":1,"hundreds":0,"fours":43,"sixes":6,"ducks":10,"bowlInn":77,"overs":175.4,"wkts":58,"bruns":1551,"best":"5/12","econ":8.83,"bowlSr":18.17,"bowlAvg":26.74,"w3":4,"w5":1,"mdn":0,"dots":434,"wides":119,"nb":22,"ct":13,"cb":0,"ro":5,"st":0,"won":43,"lost":60,"hand":"RHB","style":"Right-arm fast","tag":"Accumulator / Aspirant","awards":"1× Best Batter · 2× Player Of The Match · 2× Best Bowler","cid":"26191711"},
+  "Mohit Srivastava": {"mat":61,"inn":46,"no":11,"runs":434,"hs":"51*","avg":12.4,"sr":103.58,"t30":1,"fifties":1,"hundreds":0,"fours":29,"sixes":23,"ducks":10,"bowlInn":29,"overs":51.0,"wkts":20,"bruns":575,"best":"3/22","econ":11.27,"bowlSr":15.3,"bowlAvg":28.75,"w3":1,"w5":0,"mdn":0,"dots":127,"wides":35,"nb":33,"ct":9,"cb":0,"ro":9,"st":0,"won":34,"lost":23,"hand":"RHB","style":"Right-arm fast","tag":"Accumulator / Aspirant","awards":"1× Best Batter · 1× Best Bowler","cid":"38218264"},
+  "Anurag": {"mat":39,"inn":22,"no":10,"runs":118,"hs":"28","avg":9.83,"sr":78.67,"t30":0,"fifties":0,"hundreds":0,"fours":12,"sixes":0,"ducks":3,"bowlInn":28,"overs":68.3,"wkts":28,"bruns":574,"best":"4/13","econ":8.38,"bowlSr":14.68,"bowlAvg":20.5,"w3":2,"w5":0,"mdn":0,"dots":182,"wides":31,"nb":5,"ct":7,"cb":0,"ro":6,"st":0,"won":17,"lost":20,"hand":"RHB","style":"Right-arm medium","tag":"Aspirant","awards":"","cid":"37831534"},
+  "Ashutosh Gupta": {"mat":80,"inn":65,"no":3,"runs":1231,"hs":"103","avg":19.85,"sr":132.08,"t30":10,"fifties":5,"hundreds":1,"fours":134,"sixes":63,"ducks":9,"bowlInn":21,"overs":36.0,"wkts":13,"bruns":388,"best":"2/3","econ":10.78,"bowlSr":16.62,"bowlAvg":29.85,"w3":0,"w5":0,"mdn":1,"dots":87,"wides":17,"nb":12,"ct":9,"cb":1,"ro":3,"st":0,"won":33,"lost":47,"hand":"RHB","style":"Right-arm medium","tag":"Hard Hitter / Aspirant","awards":"6× Best Batter · 3× Player Of The Match","cid":"3190838"},
+  "Bipul": {"mat":78,"inn":58,"no":14,"runs":511,"hs":"74","avg":11.61,"sr":91.91,"t30":3,"fifties":1,"hundreds":0,"fours":49,"sixes":6,"ducks":8,"bowlInn":72,"overs":229.0,"wkts":81,"bruns":1721,"best":"5/23","econ":7.52,"bowlSr":16.96,"bowlAvg":21.25,"w3":10,"w5":1,"mdn":1,"dots":675,"wides":128,"nb":15,"ct":31,"cb":0,"ro":4,"st":0,"won":39,"lost":35,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Wildcard","awards":"2× Best Batter · 6× Best Bowler · 4× Player Of The Match","cid":"41745072"},
+  "Aditya Hegde": {"mat":81,"inn":74,"no":6,"runs":1062,"hs":"90","avg":15.62,"sr":143.9,"t30":6,"fifties":3,"hundreds":0,"fours":90,"sixes":64,"ducks":6,"bowlInn":74,"overs":196.0,"wkts":74,"bruns":1545,"best":"5/18","econ":7.88,"bowlSr":15.89,"bowlAvg":20.88,"w3":3,"w5":1,"mdn":4,"dots":527,"wides":70,"nb":26,"ct":34,"cb":0,"ro":6,"st":0,"won":37,"lost":41,"hand":"RHB","style":"Right-arm medium","tag":"Hard Hitter / Aspirant","awards":"7× Best Bowler · 4× Best Batter · 5× Player Of The Match","cid":"41684271"},
+  "Praveen Shetty": {"mat":39,"inn":26,"no":10,"runs":220,"hs":"37","avg":13.75,"sr":82.4,"t30":1,"fifties":0,"hundreds":0,"fours":18,"sixes":2,"ducks":4,"bowlInn":33,"overs":91.2,"wkts":29,"bruns":722,"best":"5/19","econ":7.91,"bowlSr":18.9,"bowlAvg":24.9,"w3":1,"w5":1,"mdn":0,"dots":267,"wides":92,"nb":9,"ct":10,"cb":0,"ro":2,"st":0,"won":17,"lost":21,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Aspirant","awards":"3× Player Of The Match · 3× Best Bowler","cid":"42613277"},
+  "Vishal Sinha": {"mat":121,"inn":92,"no":30,"runs":720,"hs":"56","avg":11.61,"sr":85.31,"t30":4,"fifties":1,"hundreds":0,"fours":63,"sixes":15,"ducks":9,"bowlInn":21,"overs":31.5,"wkts":14,"bruns":293,"best":"5/44","econ":9.2,"bowlSr":13.64,"bowlAvg":20.93,"w3":0,"w5":1,"mdn":0,"dots":78,"wides":13,"nb":1,"ct":38,"cb":34,"ro":10,"st":3,"won":59,"lost":54,"hand":"RHB","style":"Right-arm Off Break","tag":"Classicist","awards":"1× Best Bowler · 1× Best Batter · 2× Player Of The Match","cid":"20614907"},
+  "Suraj Nayak": {"mat":93,"inn":86,"no":9,"runs":1341,"hs":"116*","avg":17.42,"sr":152.56,"t30":13,"fifties":1,"hundreds":1,"fours":109,"sixes":90,"ducks":13,"bowlInn":92,"overs":310.5,"wkts":123,"bruns":2340,"best":"5/17","econ":7.53,"bowlSr":15.16,"bowlAvg":19.02,"w3":15,"w5":1,"mdn":4,"dots":892,"wides":132,"nb":19,"ct":34,"cb":1,"ro":10,"st":0,"won":49,"lost":40,"hand":"RHB","style":"Right-arm medium","tag":"Hard Hitter / Wildcard","awards":"16× Player Of The Match · 13× Best Bowler · 7× Best Batter","cid":"37977041"},
+  "Mohit Gupta": {"mat":137,"inn":131,"no":20,"runs":2624,"hs":"109","avg":23.64,"sr":138.03,"t30":15,"fifties":9,"hundreds":4,"fours":269,"sixes":105,"ducks":12,"bowlInn":128,"overs":397.4,"wkts":135,"bruns":2665,"best":"4/14","econ":6.7,"bowlSr":17.67,"bowlAvg":19.74,"w3":14,"w5":0,"mdn":10,"dots":1264,"wides":197,"nb":24,"ct":50,"cb":3,"ro":12,"st":0,"won":78,"lost":53,"hand":"RHB","style":"Right-arm medium","tag":"Destroyer / Wildcard","awards":"21× Player Of The Match · 7× Best Bowler · 12× Best Batter","cid":"18721491"},
+  "Aman": {"mat":153,"inn":110,"no":34,"runs":1721,"hs":"82","avg":22.64,"sr":135.3,"t30":13,"fifties":8,"hundreds":0,"fours":124,"sixes":88,"ducks":13,"bowlInn":149,"overs":488.1,"wkts":150,"bruns":3244,"best":"4/10","econ":6.65,"bowlSr":19.53,"bowlAvg":21.63,"w3":14,"w5":0,"mdn":10,"dots":1591,"wides":286,"nb":20,"ct":56,"cb":0,"ro":15,"st":0,"won":76,"lost":69,"hand":"RHB","style":"Right-arm medium","tag":"Hard Hitter / Wildcard","awards":"10× Player Of The Match · 8× Best Bowler · 9× Best Batter","cid":"2288635"},
+  "Satrajit": {"mat":86,"inn":55,"no":14,"runs":495,"hs":"34","avg":12.07,"sr":106.0,"t30":3,"fifties":0,"hundreds":0,"fours":31,"sixes":17,"ducks":7,"bowlInn":83,"overs":257.4,"wkts":113,"bruns":2195,"best":"5/18","econ":8.52,"bowlSr":13.68,"bowlAvg":19.42,"w3":13,"w5":2,"mdn":1,"dots":683,"wides":152,"nb":29,"ct":30,"cb":0,"ro":3,"st":2,"won":47,"lost":35,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator / Wildcard","awards":"5× Player Of The Match · 12× Best Bowler · 2× Best Batter","cid":"37326651"},
+  "Aadhar Hasija": {"mat":120,"inn":110,"no":21,"runs":2596,"hs":"102","avg":29.17,"sr":138.53,"t30":26,"fifties":13,"hundreds":1,"fours":228,"sixes":119,"ducks":2,"bowlInn":109,"overs":331.5,"wkts":147,"bruns":2367,"best":"6/4","econ":7.13,"bowlSr":13.54,"bowlAvg":16.1,"w3":18,"w5":2,"mdn":11,"dots":974,"wides":59,"nb":10,"ct":45,"cb":0,"ro":8,"st":0,"won":55,"lost":58,"hand":"RHB","style":"Right-arm Off Break","tag":"Hard Hitter / Wildcard","awards":"15× Player Of The Match · 10× Best Batter · 12× Best Bowler","cid":"510431"},
+  "Mohit Rana": {"mat":92,"inn":91,"no":13,"runs":1615,"hs":"82","avg":20.71,"sr":132.38,"t30":10,"fifties":6,"hundreds":0,"fours":157,"sixes":56,"ducks":10,"bowlInn":11,"overs":15.4,"wkts":6,"bruns":194,"best":"2/12","econ":12.38,"bowlSr":15.67,"bowlAvg":32.33,"w3":0,"w5":0,"mdn":0,"dots":26,"wides":12,"nb":1,"ct":72,"cb":24,"ro":11,"st":0,"won":44,"lost":41,"hand":"RHB","style":"Right-arm medium","tag":"Accumulator","awards":"4× Player Of The Match · 5× Best Batter","cid":"28771062"}
 };
-function statsFor(key) {
-  var r = key && STATS_RAW[key]; if (!r) return null;
-  var o = {}; SKEYS.forEach(function (k, i) { o[k] = r[i]; }); return o;
-}
+function statsFor(name) { return (name && STATS[name]) || null; }
 var POOL_RAW = [
   ['Rishav','B','Rishav Jain'], ['Soumalya','A','Soumalya Das'], ['Praveen Shetty','A','Praveen Kumar Shetty'],
   ['Rahul Arora','A','Rahul Arora'], ['Akash Dwivedi','A','Akash Dwivedi'], ['Mohit Rana','B','Mohit Rana'],
@@ -330,7 +337,7 @@ var POOL_RAW = [
   ['Vihaan','A',null], ['Chinmay Dubey','A',null], ['Pranav Mishra','A',null], ['Anup','A',null], ['Ankit','A',null],
   ['Shankar Manian','A',null], ['Nikhil (2)','A',null], ['Sharath','A',null], ['Aayush Jain','A',null], ['Nikunj','A',null], ['Shanky','A',null], ['Aman','A',null], ['Mohit Gupta','A',null]
 ];
-var PLAYERS = POOL_RAW.map(function (r, i) { return { id: 'p' + i, name: r[0], role: r[1], base: r[1], stats: statsFor(r[2]) }; });
+var PLAYERS = POOL_RAW.map(function (r, i) { return { id: 'p' + i, name: r[0], role: r[1], base: r[1], stats: statsFor(r[0]) }; });
 var P = {}; PLAYERS.forEach(function (p) { P[p.id] = p; });
 /* players placed directly in a team before the auction: not in the pool, no purse used */
 var PRE = { green: ['Aadhar Hasija'], blue: ['Mohit Rana'], red: ['Akashkumar Patel'] };
@@ -612,12 +619,18 @@ function checkFx() {
 /* ───────────────────────── render ───────────────────────── */
 function tile(v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; }
 function statsPanel(s) {
-  if (!s) return '<div class="nostats">No CricHeroes career stats on file for this player</div>';
-  return '<div class="spanels"><div class="spanel"><h4>Batting</h4><div class="tiles">' +
+  if (!s) return '<div class="nostats">No CricHeroes career stats on file for this player — treat as an uncapped / unknown player</div>';
+  var meta = [s.hand, s.style, s.tag].filter(Boolean).join(' · ');
+  var wl = (s.won || s.lost) ? s.won + 'W–' + s.lost + 'L' : '–';
+  var extra = [['4s / 6s', s.fours + ' / ' + s.sixes], ['Not outs', s.no], ['Catches', s.ct + (s.cb ? ' (+' + s.cb + ' wk)' : '')], ['Run outs', s.ro], ['Stumpings', s.st], ['3W / 5W hauls', s.w3 + ' / ' + s.w5], ['Maidens', s.mdn], ['Dot balls', s.dots], ['Record', wl]];
+  return (meta ? '<div class="smeta">' + esc(meta) + '</div>' : '') +
+    '<div class="spanels"><div class="spanel"><h4>Batting</h4><div class="tiles">' +
     tile(s.runs, 'Runs') + tile(f2(s.avg), 'Average') + tile(f2(s.sr), 'Strike rate') + tile(s.hs, 'High score') + tile(s.mat, 'Matches') + tile(s.fifties + ' / ' + s.hundreds, '50s / 100s') +
     '</div></div><div class="spanel"><h4>Bowling</h4><div class="tiles">' +
     tile(s.wkts, 'Wickets') + tile(f2(s.econ), 'Economy') + tile(f2(s.bowlAvg), 'Bowl avg') + tile(s.best, 'Best') + tile(s.overs, 'Overs') + tile(s.bowlInn, 'Innings') +
-    '</div></div></div>';
+    '</div></div></div>' +
+    '<div class="sextra">' + extra.map(function (x) { return '<span><i>' + x[0] + '</i> <b>' + x[1] + '</b></span>'; }).join('') + '</div>' +
+    (s.awards ? '<div class="sawards">🏆 ' + esc(s.awards) + '</div>' : '');
 }
 
 function renderHeader() {
@@ -714,7 +727,7 @@ function stageHTML() {
     '<h2 class="pname" key="' + id + '">' + esc(p.name) + '</h2><div class="tags"><span class="tag ' + p.role + '">' + ROLE[p.role] + '</span>' + (isAdmin() ? roleSelect(p, 'inl') : '') + '</div>' +
     statsPanel(p.stats) +
     '<div class="bidbox' + (S.bid.team ? ' has' : '') + '"' + (lead ? ' style="--lead:' + lead + '"' : '') + '>' +
-    '<div><div class="lbl">CURRENT BID</div><div class="amt">' + (S.bid.amount > 0 ? fmt(S.bid.amount) : '—') + '</div><div class="leader">' + (S.bid.team ? esc(tName(S.bid.team)) + ' leads' : 'Waiting for the opening bid (min ' + S.cfg.minBid + ')') + '</div></div>' +
+    '<div><div class="lbl">CURRENT BID</div><div class="amt">' + (S.bid.amount > 0 ? fmt(S.bid.amount) : '—') + '</div><div class="leader">' + (S.bid.team ? esc(tName(S.bid.team)) + ' leads' : 'Waiting for the opening bid (min ' + fmt(S.cfg.minBid) + ')') + '</div></div>' +
     (S.cfg.timer > 0 ? '<div class="timer"><div class="tnum" id="tnum">0</div><div class="tstatus" id="tstatus"></div></div><div class="tbarwrap"><div id="tbar"></div></div>' : '') +
     '</div>';
   if (isAdmin()) {
@@ -810,7 +823,8 @@ function openCompare() {
   var rows = [
     ['Role', function (p) { return ROLE[p.role]; }, null],
     ['Matches', 'mat', 1], ['Runs', 'runs', 1], ['Bat average', 'avg', 1], ['Strike rate', 'sr', 1], ['High score', 'hs', 0], ['50s', 'fifties', 1], ['100s', 'hundreds', 1],
-    ['Wickets', 'wkts', 1], ['Economy', 'econ', -1], ['Bowl average', 'bowlAvg', -1], ['Best figures', 'best', 0], ['Overs bowled', 'overs', 1]
+    ['Wickets', 'wkts', 1], ['Economy', 'econ', -1], ['Bowl average', 'bowlAvg', -1], ['Best figures', 'best', 0], ['Overs bowled', 'overs', 1],
+    ['4s', 'fours', 1], ['6s', 'sixes', 1], ['3-wicket hauls', 'w3', 1], ['5-wicket hauls', 'w5', 1], ['Catches', 'ct', 1], ['Run outs', 'ro', 1], ['Stumpings', 'st', 1]
   ];
   var body = rows.map(function (r) {
     var vals = ps.map(function (p) { return typeof r[1] === 'function' ? r[1](p) : (p.stats ? p.stats[r[1]] : null); });
@@ -890,8 +904,8 @@ function exportExcel() {
   });
   var un = PLAYERS.filter(function (p) { return !teamOf(p.id); });
   if (un.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Player', 'Role']].concat(un.map(function (p) { return [p.name, ROLE[p.role]]; }))), 'Unsold');
-  var st = [['Player', 'Mat', 'Inn', 'Runs', 'HS', 'Avg', 'SR', '50s', '100s', 'Ducks', 'Bowl Inn', 'Overs', 'Wkts', 'Econ', 'Bowl Avg', 'Bowl SR', 'Best']];
-  PLAYERS.concat(TEAMS.map(function (t) { return { name: CAPT[t].name + ' (C)', stats: CAPT[t].s }; })).forEach(function (p) { if (p.stats) st.push([p.name].concat(SKEYS.map(function (k) { return p.stats[k]; }))); });
+  var st = [['Player', 'Mat', 'Inn', 'Runs', 'HS', 'Avg', 'SR', '50s', '100s', 'Ducks', 'Bowl Inn', 'Overs', 'Wkts', 'Econ', 'Bowl Avg', 'Bowl SR', 'Best', 'Not outs', '4s', '6s', '3W', '5W', 'Maidens', 'Catches', 'Run outs', 'Stumpings', 'Won', 'Lost', 'Awards']];
+  PLAYERS.concat(TEAMS.map(function (t) { return { name: CAPT[t].name + ' (C)', stats: CAPT[t].s }; })).forEach(function (p) { if (p.stats) st.push([p.name].concat(SKEYS.map(function (k) { return p.stats[k]; }).concat(['no','fours','sixes','w3','w5','mdn','ct','ro','st','won','lost','awards'].map(function (k) { return p.stats[k]; })))); });
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(st), 'Career Stats');
   XLSX.writeFile(wb, 'KATL-Auction-Results.xlsx');
 }
